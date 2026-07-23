@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Calculate your real product profit in seconds." />
+  <title>CountForMe — Real Profit Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="brand">
+      <h1>CountForMe</h1>
+      <p>Know your real profit in seconds.</p>
+    </header>
+
+    <section class="shell">
+      <div class="group">
+        <div class="row">
+          <label class="label-wrap" for="purchasePrice">
+            <span class="icon">$</span>
+            <span class="label-text">
+              <strong>Purchase Price</strong>
+              <span>How much did it cost you?</span>
+            </span>
+          </label>
+
+          <div class="input-shell">
+            <span class="prefix">$</span>
+            <input id="purchasePrice" type="number" min="0" step="0.01" placeholder="0.00" />
+          </div>
+        </div>
+
+        <div class="section-label">PRODUCT COSTS</div>
+
+        <div class="row">
+          <label class="label-wrap" for="shippingCost">
+            <span class="icon">🚚</span>
+            <span class="label-text"><strong>Shipping Cost</strong></span>
+          </label>
+          <div class="input-shell">
+            <span class="prefix">$</span>
+            <input id="shippingCost" type="number" min="0" step="0.01" placeholder="0.00" />
+          </div>
+        </div>
+
+        <div class="row">
+          <label class="label-wrap" for="packingCost">
+            <span class="icon">□</span>
+            <span class="label-text"><strong>Packing Cost</strong></span>
+          </label>
+          <div class="input-shell">
+            <span class="prefix">$</span>
+            <input id="packingCost" type="number" min="0" step="0.01" placeholder="0.00" />
+          </div>
+        </div>
+
+        <div class="row">
+          <label class="label-wrap" for="advertisingCost">
+            <span class="icon">◀</span>
+            <span class="label-text"><strong>Advertising Cost</strong></span>
+          </label>
+          <div class="input-shell">
+            <span class="prefix">$</span>
+            <input id="advertisingCost" type="number" min="0" step="0.01" placeholder="0.00" />
+          </div>
+        </div>
+
+        <div class="row">
+          <label class="label-wrap" for="storageCost">
+            <span class="icon">⌂</span>
+            <span class="label-text"><strong>Storage Cost</strong></span>
+          </label>
+          <div class="input-shell">
+            <span class="prefix">$</span>
+            <input id="storageCost" type="number" min="0" step="0.01" placeholder="0.00" />
+          </div>
+        </div>
+
+        <div class="row">
+          <label class="label-wrap" for="sellingFee">
+            <span class="icon">%</span>
+            <span class="label-text"><strong>Selling Fee</strong></span>
+          </label>
+          <div class="input-shell">
+            <div class="fee-toggle" aria-label="Selling fee type">
+              <button type="button" id="feeDollar" class="active" aria-pressed="true">$</button>
+              <button type="button" id="feePercent" aria-pressed="false">%</button>
+            </div>
+            <input id="sellingFee" type="number" min="0" step="0.01" placeholder="0.00" />
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="row">
+          <label class="label-wrap" for="sellingPrice">
+            <span class="icon">↗</span>
+            <span class="label-text">
+              <strong>Selling Price</strong>
+              <span>For how much will you sell?</span>
+            </span>
+          </label>
+          <div class="input-shell">
+            <span class="prefix">$</span>
+            <input id="sellingPrice" type="number" min="0" step="0.01" placeholder="0.00" />
+          </div>
+        </div>
+      </div>
+
+      <button class="cta" id="calculateButton" type="button">
+        SHOW MY REAL PROFIT
+      </button>
+
+      <section class="results" aria-live="polite">
+        <div class="results-head">
+          <h2>YOUR RESULTS</h2>
+          <button class="reset" id="resetButton" type="button">↻ Reset</button>
+        </div>
+
+        <div class="result-row revenue">
+          <div class="result-icon">$</div>
+          <div class="result-name">Revenue (Selling Price)</div>
+          <div class="result-value" id="revenueResult">$0.00</div>
+        </div>
+
+        <div class="result-row cost">
+          <div class="result-icon">−</div>
+          <div class="result-name">Total Cost</div>
+          <div class="result-value" id="totalCostResult">$0.00</div>
+        </div>
+
+        <div class="result-row profit" id="profitRow">
+          <div class="result-icon">↗</div>
+          <div class="result-name">Real Profit</div>
+          <div class="result-value" id="profitResult">$0.00</div>
+        </div>
+
+        <div class="result-row margin">
+          <div class="result-icon">%</div>
+          <div class="result-name">Profit Margin</div>
+          <div class="result-value" id="marginResult">0.00%</div>
+        </div>
+      </section>
+    </section>
+
+    <footer>
+      <strong>CountForMe</strong><br />
+      © 2026 CountForMe. All rights reserved.
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
